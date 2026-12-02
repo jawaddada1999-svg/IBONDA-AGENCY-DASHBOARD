@@ -17,10 +17,4 @@ jobs:
         run: |
           mkdir -p extracted
           unzip -q IBONDA-NEW-PROJECT.zip -d extracted
-          echo '=== matching section files ==='
-          find extracted -type f | grep -Ei 'pipeline|sales|kanban|lead' | head -100 || true
-          echo '=== sales pipeline source matches ==='
-          grep -RniE 'kanban|pipeline|مسار المبيعات|addLead|إضافة عميل محتمل' extracted/IBONDA-AGENCY-DASHBOARD/src/components/sections extracted/IBONDA-AGENCY-DASHBOARD/src/components 2>/dev/null | head -240 || true
-          echo '=== app layout and index css ==='
-          sed -n '65,100p' extracted/IBONDA-AGENCY-DASHBOARD/src/App.tsx
-          sed -n '1,240p' extracted/IBONDA-AGENCY-DASHBOARD/src/index.css
+          sed -n '1,560p' extracted/IBONDA-AGENCY-DASHBOARD/src/components/sections/PipelineSection.tsx

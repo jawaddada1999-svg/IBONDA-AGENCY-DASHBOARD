@@ -131,3 +131,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { transition-duration:.01ms!important; animation-duration:.01ms!important; }
 }
+
+/* Natural document scrolling: keep the page, not an inner shell, as the vertical scroller. */
+html,
+body {
+  min-height: 100%;
+  height: auto !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: auto;
+}
+#root,
+#root > div {
+  min-height: 100vh;
+  height: auto !important;
+  overflow: visible !important;
+}
+body,
+#root,
+#root > div,
+#root main {
+  touch-action: pan-y;
+}
+#root main {
+  min-height: calc(100vh - 68px);
+  height: auto !important;
+  overflow: visible !important;
+}

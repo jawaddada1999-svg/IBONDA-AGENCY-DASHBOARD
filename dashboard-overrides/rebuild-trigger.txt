@@ -1,3 +1,5 @@
 Rebuild and deploy the current IBONDA dashboard enhancement pipeline.
 
 CRM scroll and footer fix rebuild 2026-12-02
+
+Kanban two-axis scroll and natural card sizing fix

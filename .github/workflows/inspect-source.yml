@@ -31,6 +31,16 @@ jobs:
           grep -nE 'fixed|sticky|overflow|AddLead|addLead|leadModal|إضافة عميل محتمل|عميل محتمل|عميل جديد' "$D/components/sections/LeadsSection.tsx" | head -160
           echo '=== LeadsSection JSX context ==='
           grep -n -C 12 -E 'fixed|sticky|overflow|AddLead|addLead|leadModal|إضافة عميل محتمل|عميل محتمل|عميل جديد' "$D/components/sections/LeadsSection.tsx" | head -360
+          echo '=== LeadsSection top button block ==='
+          sed -n '205,240p' "$D/components/sections/LeadsSection.tsx"
+          echo '=== LeadsSection main button block ==='
+          sed -n '395,445p' "$D/components/sections/LeadsSection.tsx"
+          echo '=== LeadsSection table/cards end ==='
+          sed -n '900,985p' "$D/components/sections/LeadsSection.tsx"
+          echo '=== App root and content layout ==='
+          grep -nE 'h-screen|h-dvh|min-h-screen|overflow-hidden|overflow-y|overflow-auto|main|Sidebar|TopHeader' "$D/App.tsx" "$D/components/layout/"*.tsx "$D/src/"*.css "$D/index.css" 2>/dev/null | head -240
+          echo '=== App.tsx ==='
+          sed -n '1,280p' "$D/App.tsx"
           echo '=== LeadsSection tail ==='
           tail -220 "$D/components/sections/LeadsSection.tsx"
           echo '=== Main layout overflow/fixed classes ==='

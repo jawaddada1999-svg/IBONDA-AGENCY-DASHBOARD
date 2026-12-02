@@ -47,3 +47,5 @@ jobs:
           grep -RniE 'overflow-hidden|h-screen|h-dvh|fixed.*(bottom|top)|bottom-.*fixed|AddLead|إضافة عميل محتمل' "$D/components" | head -200
           echo '=== Lead types ==='
           grep -nE 'interface Lead|type Lead|transaction_type|LeadIntent' "$D/types/domain.ts"
+
+# Inspect CRM source layout for the Kanban scrolling correction.

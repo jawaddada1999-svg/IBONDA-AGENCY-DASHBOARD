@@ -19,8 +19,7 @@ if (!source.includes(drawerMarker)) {
   throw new Error('Could not find the lead details drawer insertion point; no footer button was added.');
 }
 
-const footerButton = `      {filteredLeads.length > 0 && (
-        <div className="flex justify-end pt-1 pb-2">
+const footerButton = `      <div className="flex justify-end pt-2 pb-3">
           <button
             type="button"
             onClick={() => {
@@ -32,11 +31,10 @@ const footerButton = `      {filteredLeads.length > 0 && (
             <Plus className="h-3.5 w-3.5" />
             <span>{t.leads.addLead}</span>
           </button>
-        </div>
-      )}
+      </div>
 
 `;
 
 source = source.replace(drawerMarker, footerButton + drawerMarker);
 fs.writeFileSync(leadsPath, source, 'utf8');
-console.log('Moved the add-lead action from the section header to the normal-flow footer beneath the leads table.');
+console.log('Placed the add-lead action after the CRM board in normal document flow, including when there are no leads.');

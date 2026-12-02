@@ -26,5 +26,14 @@ jobs:
           grep -nE 'Lead|lead|intent|transaction_type|buyer|renter|seller|Modal' "$D/components/modals/QuickModals.tsx" | head -140
           echo '=== QuickModals source excerpt ==='
           sed -n '1,460p' "$D/components/modals/QuickModals.tsx"
+
+          echo '=== LeadsSection layout and add-lead controls ==='
+          grep -nE 'fixed|sticky|overflow|AddLead|addLead|leadModal|إضافة عميل محتمل|عميل محتمل|عميل جديد' "$D/components/sections/LeadsSection.tsx" | head -160
+          echo '=== LeadsSection JSX context ==='
+          grep -n -C 12 -E 'fixed|sticky|overflow|AddLead|addLead|leadModal|إضافة عميل محتمل|عميل محتمل|عميل جديد' "$D/components/sections/LeadsSection.tsx" | head -360
+          echo '=== LeadsSection tail ==='
+          tail -220 "$D/components/sections/LeadsSection.tsx"
+          echo '=== Main layout overflow/fixed classes ==='
+          grep -RniE 'overflow-hidden|h-screen|h-dvh|fixed.*(bottom|top)|bottom-.*fixed|AddLead|إضافة عميل محتمل' "$D/components" | head -200
           echo '=== Lead types ==='
           grep -nE 'interface Lead|type Lead|transaction_type|LeadIntent' "$D/types/domain.ts"

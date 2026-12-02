@@ -47,6 +47,9 @@ jobs:
       - name: Restore CRM vertical scrolling and move add-lead action below the table
         run: node dashboard-overrides/fix-leads-scroll-and-footer.mjs "$PROJECT_DIR"
 
+      - name: Fix sales pipeline Kanban horizontal and vertical scrolling
+        run: node dashboard-overrides/fix-sales-pipeline-kanban.mjs "$PROJECT_DIR"
+
       - name: Apply seller lead and intent-specific CRM enhancements
         run: node dashboard-overrides/apply-seller-leads.mjs "$PROJECT_DIR"
 

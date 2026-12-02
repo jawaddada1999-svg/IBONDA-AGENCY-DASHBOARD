@@ -44,6 +44,9 @@ jobs:
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
           echo "Using project directory: $PROJECT_DIR"
 
+      - name: Restore CRM vertical scrolling and move add-lead action below the table
+        run: node dashboard-overrides/fix-leads-scroll-and-footer.mjs "$PROJECT_DIR"
+
       - name: Apply seller lead and intent-specific CRM enhancements
         run: node dashboard-overrides/apply-seller-leads.mjs "$PROJECT_DIR"
 
